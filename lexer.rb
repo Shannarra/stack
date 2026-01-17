@@ -14,9 +14,7 @@ class Lexer
 
   def lex
     tokens = []
-    @text.split("\n").each_with_index do |line, idx|
-      # tokens << { idx:, items: line.split }
-
+    @text.each_with_index do |line, idx|
       line.split.each_with_index do |item, index|
         tokens << create_token(idx, index, item)
       end
@@ -46,7 +44,7 @@ class Lexer
 
     return [:number, to_number(content)] if content.chars.first.match?(/[0-9]/)
 
-    unreachable! "Unknown content type for value \"#{content}\""
+    unreachable! "Unknown identifier \"#{content}\""
     #    binding.pry
   end
 

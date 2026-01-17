@@ -1,0 +1,13 @@
+push 13.78
+push 20.22
+
+push 92384902834
+pop
+
+
+add
+
+push 35
+
+add
+pprint

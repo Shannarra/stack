@@ -11,7 +11,8 @@ module Constants
     div
   ].freeze
 
-  BUILTINS = %w[
-    print
+  BUILTINS = [
+    'print',
+    'pprint' # pop + print
   ].freeze
 end
