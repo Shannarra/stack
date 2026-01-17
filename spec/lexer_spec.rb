@@ -1,8 +1,8 @@
 require 'spec_helper'
 
-require_relative '../lexer'
-require_relative '../executor'
-require_relative '../utils'
+require_relative '../src/lexer'
+require_relative '../src/executor'
+require_relative '../src/utils'
 
 RSpec.describe Lexer, type: :integration do
   describe '#lex!' do

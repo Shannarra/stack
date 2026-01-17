@@ -2,9 +2,9 @@
 
 require 'pry'
 
-require_relative 'utils'
-require_relative 'lexer'
-require_relative 'executor'
+require_relative 'src/utils'
+require_relative 'src/lexer'
+require_relative 'src/executor'
 
 def main
   filename = ARGV.first || './examples/sixty_nine.stack'

@@ -13,6 +13,7 @@ module Constants
 
   BUILTINS = [
     'print',
-    'pprint' # pop + print
+    'pprint', # pop + print
+    'round'
   ].freeze
 end

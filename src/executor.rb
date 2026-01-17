@@ -1,3 +1,6 @@
+require_relative 'operations/builtin'
+require_relative 'operations/binary'
+
 class Executor
   attr_accessor :tokens, :stack
 
@@ -16,13 +19,13 @@ class Executor
 
       case current.type
       when :keyword
-        handle_kwrd(current)
+        handle_keyword(current)
       when :binop
         assert! stack.count >= 2, "Stack must have at least 2 parameters for #{current.type}"
 
-        handle_binop(current)
+        Operation::Binary.handle!(current, stack)
       when :builtin
-        handle_builtin(current)
+        Operation::Builtin.handle!(current, stack)
       else
         unreachable!
       end
@@ -31,7 +34,7 @@ class Executor
     assert! stack.empty?, 'Stack was not cleared at EOF'
   end
 
-  def handle_kwrd(current)
+  def handle_keyword(current)
     case current.repr
     when 'push'
       assert! tokens.any?, 'Push operation requires at least one argument!'
@@ -44,28 +47,6 @@ class Executor
       stack.pop
     else
       unreachable! "Keyword \"#{current.repr}\" not handled"
-    end
-  end
-
-  def handle_binop(current)
-    case current.repr
-    when 'add'
-      args = stack.pop(2)
-
-      stack << args.sum
-    else
-      unreachable!
-    end
-  end
-
-  def handle_builtin(current)
-    case current.repr
-    when 'print'
-      puts stack.last
-    when 'pprint'
-      puts stack.pop
-    else
-      unreachable! "Unknown built-in operation \"#{current.repr}\" at #{current.line}:#{current.line_idx}"
     end
   end
 end
